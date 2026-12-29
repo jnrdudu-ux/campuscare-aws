@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CampusCare | Study spaces</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f5ef;color:#163e38;font:16px/1.5 system-ui;margin:auto;width:min(1060px,92%)}header,article div{display:flex;justify-content:space-between;align-items:center}header{padding:22px 0;border-bottom:1px solid #c5d2ca;font-size:20px}small{font-size:13px}h1{font:normal clamp(40px,6vw,68px)/1 Georgia;margin:44px 0 12px}main{display:grid;grid-template-columns:2fr 3fr;gap:30px;margin:32px 0}form,article{background:white;padding:24px;border-radius:18px;align-self:start;border:1px solid #dde4dc}article{margin-bottom:14px;overflow-wrap:anywhere}h2{margin:0 0 18px;font-size:21px}input,textarea,select,button{font:inherit;color:inherit;border:1px solid #bacac1;border-radius:9px;padding:10px 13px;background:white}input,textarea,form select{display:block;width:100%;margin:6px 0 18px}button{cursor:pointer;margin-right:6px}form button:first-of-type{background:#124f42;color:white}button:hover{box-shadow:0 0 0 2px #97c29d}mark{background:#e1efbf;padding:4px 12px;border-radius:20px;color:inherit}section>select{float:right;padding:4px}#message{color:#943321}article p{white-space:pre-wrap}@media(max-width:700px){main{grid-template-columns:1fr}header{font-size:17px}}
+</style>
+<header><strong>◩ CampusCare</strong><small id="mode"></small></header>
+<h1>Study space feedback</h1>
+<p>Track a problem at your desk or in a study room. Use fictional examples and leave out names.</p>
+<p role="alert" id="message"></p>
+<main>
+<form id="report"><h2 id="heading">New report</h2>
+<label>Where is the problem?<input name="location" required maxlength="70" placeholder="Library · Desk B12"></label>
+<label>What happened?<textarea name="issue" required maxlength="400" rows="4" placeholder="The reading lamp keeps flickering."></textarea></label>
+<label>Status<select name="status"><option>Open</option><option>Resolved</option></select></label>
+<button>Save report</button><button type="reset">Cancel</button></form>
+<section><select id="filter" aria-label="Filter reports"><option>All</option><option>Open</option><option>Resolved</option></select><h2 id="count">My reports</h2>
+<div id="list"></div><small>Access is tied to this browser. Clearing site data removes your access.</small></section>
+</main><script src="config.js"></script><script src="app.js"></script></html>

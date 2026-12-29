@@ -34,3 +34,9 @@ Open frontend/index.html in Chrome. The **Local preview** label means data is st
 5. Complete docs/assessment.md. Remove demonstration reports afterwards. When no longer needed, delete the Amplify app and SAM stack, then check retained backups, packaging storage and billing.
 
 The API accepts self-generated keys. It restricts access by report owner but anyone can create a new partition. Restrict the demo period and use real authentication before wider release.
+
+## Direct deployment option
+
+Run `python3 scripts/package.py` to embed the Lambda source in evidence/campuscare.yaml for CloudFormation. Use the exact Amplify branch HTTPS origin for SiteOrigin. After the stack completes, run `python3 scripts/package.py https://YOUR-ID.execute-api.eu-west-2.amazonaws.com` with the actual Endpoint output. Upload evidence/frontend.zip to the matching manual Amplify branch. This flow keeps the endpoint out of Git and needs a fresh upload after changes. GitHub Actions checks the code separately.
+
+The live API validates category and priority as well as description, location and status. Sample reports are limited to local previews. The public API uses self-issued browser keys, so use fictional data only. The owner should monitor traffic and credits while the demonstration remains available.

@@ -52,14 +52,20 @@ def handler(event, context):
                 if not isinstance(value, str) or not 1 <= len(value.strip()) <= limit:
                     raise ValueError
                 values[field] = value.strip()
+            values['category'] = body.get('category', 'Other')
+            values['priority'] = body.get('priority', 'Medium')
+            if values['category'] not in ('Maintenance','Lighting','Wi-Fi','Cleaning','Equipment','Temperature','Other'):
+                return reply(400, 'Invalid category')
+            if values['priority'] not in ('Low','Medium','High'):
+                return reply(400, 'Invalid priority')
             if values['status'] not in ('Open', 'Resolved'):
                 raise ValueError
             if rid:
                 # Conditional update prevents recreating deleted reports.
                 table.update_item(Key=key, ConditionExpression='attribute_exists(id)',
-                    UpdateExpression='SET #l=:l, #i=:i, #s=:s',
-                    ExpressionAttributeNames={'#l':'location', '#i':'issue', '#s':'status'},
-                    ExpressionAttributeValues={':l':values['location'], ':i':values['issue'], ':s':values['status']})
+                    UpdateExpression='SET ' + ', '.join(f'#{k}=:{k}' for k in values),
+                    ExpressionAttributeNames={'#'+k:k for k in values},
+                    ExpressionAttributeValues={':'+k:v for k,v in values.items()})
             else:
                 table.put_item(Item={**key, **values, 'created': datetime.now(timezone.utc).isoformat()},
                                ConditionExpression='attribute_not_exists(id)')

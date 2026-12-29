@@ -1,19 +1,32 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CampusCare | Study spaces</title>
-<style>
-*{box-sizing:border-box}body{background:#f5f5ef;color:#163e38;font:16px/1.5 system-ui;margin:auto;width:min(1060px,92%)}header,article div{display:flex;justify-content:space-between;align-items:center}header{padding:22px 0;border-bottom:1px solid #c5d2ca;font-size:20px}small{font-size:13px}h1{font:normal clamp(40px,6vw,68px)/1 Georgia;margin:44px 0 12px}main{display:grid;grid-template-columns:2fr 3fr;gap:30px;margin:32px 0}form,article{background:white;padding:24px;border-radius:18px;align-self:start;border:1px solid #dde4dc}article{margin-bottom:14px;overflow-wrap:anywhere}h2{margin:0 0 18px;font-size:21px}input,textarea,select,button{font:inherit;color:inherit;border:1px solid #bacac1;border-radius:9px;padding:10px 13px;background:white}input,textarea,form select{display:block;width:100%;margin:6px 0 18px}button{cursor:pointer;margin-right:6px}form button:first-of-type{background:#124f42;color:white}button:hover{box-shadow:0 0 0 2px #97c29d}mark{background:#e1efbf;padding:4px 12px;border-radius:20px;color:inherit}section>select{float:right;padding:4px}#message{color:#943321}article p{white-space:pre-wrap}@media(max-width:700px){main{grid-template-columns:1fr}header{font-size:17px}}
-</style>
-<header><strong>◩ CampusCare</strong><small id="mode"></small></header>
-<h1>Study space feedback</h1>
-<p>Track a problem at your desk or in a study room. Use fictional examples and leave out names.</p>
-<p role="alert" id="message"></p>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CampusCare · Student dashboard</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<aside>
+<div class="brand"><svg viewBox="0 0 40 40" width="39" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"><rect width="40" height="40" rx="12" fill="#406fff" stroke="none"/><path d="M7 16L20 8l13 8H7zm5 4v8m8-8v8m8-8v8M8 32h24"/></svg>CampusCare</div>
+<small>WORKSPACE</small>
+<nav><button data-view="Dashboard" class="active"><i data-icon="grid"></i>Dashboard</button><button data-view="My reports"><i data-icon="file"></i>My reports</button><button id="newSide"><i data-icon="plus"></i>New report</button></nav>
+<footer><button id="help"><i data-icon="help"></i>Help & privacy</button><div class="user"><b id="avatar">S</b><div><strong id="user">Student</strong><span>Student portal</span></div></div></footer>
+</aside>
 <main>
-<form id="report"><h2 id="heading">New report</h2>
-<label>Where is the problem?<input name="location" required maxlength="70" placeholder="Library · Desk B12"></label>
-<label>What happened?<textarea name="issue" required maxlength="400" rows="4" placeholder="The reading lamp keeps flickering."></textarea></label>
+<header><h1 id="page">Dashboard</h1><div class="mode"><span></span><label id="mode">Local preview</label></div></header>
+<div class="wrap">
+<section id="hero"><h2 id="welcome">Welcome back!</h2><p>Report a campus issue and track your updates.</p><button class="primary" id="new"><i data-icon="plus"></i>New report</button></section>
+<div id="stats"></div>
+<div id="notice" role="status"></div>
+<section class="panel">
+<div class="tools"><h3 id="title">Recent reports</h3><label class="search"><i data-icon="search"></i><input type="search" id="search" placeholder="Search reports" aria-label="Search reports"></label><select id="filter" aria-label="Filter by status"><option value="All">All statuses</option><option>Open</option><option>Resolved</option></select></div>
+<div class="line labels"><span>Issue</span><span>Location</span><span>Priority</span><span>Status</span><span>Reported</span><span></span></div>
+<div id="list"></div><div id="bottom"></div>
+</section>
+<p id="hint"></p></div></main>
+<dialog id="modal" aria-labelledby="heading"><div class="tools"><h3 id="heading">New report</h3><button class="close" aria-label="Close" onclick="this.closest('dialog').close()">×</button></div>
+<form id="report">
+<label>Issue description<textarea name="issue" maxlength="400" rows="3" required placeholder="What needs attention?" autofocus></textarea></label>
+<label>Location<input name="location" maxlength="70" required placeholder="e.g. Library, desk B12"></label>
+<div class="pair"><label>Category<select name="category"><option>Maintenance</option><option>Lighting</option><option>Wi-Fi</option><option>Cleaning</option><option>Equipment</option><option>Temperature</option><option>Other</option></select></label>
+<label>Priority<select name="priority"><option>Low</option><option selected>Medium</option><option>High</option></select></label></div>
 <label>Status<select name="status"><option>Open</option><option>Resolved</option></select></label>
-<button>Save report</button><button type="reset">Cancel</button></form>
-<section><select id="filter" aria-label="Filter reports"><option>All</option><option>Open</option><option>Resolved</option></select><h2 id="count">My reports</h2>
-<div id="list"></div><small>Access is tied to this browser. Clearing site data removes your access.</small></section>
-</main><script src="config.js"></script><script src="app.js"></script></html>
+<p>Leave out names and personal information.</p><div class="buttons"><button type="button" id="cancel">Cancel</button><button class="primary">Save report</button></div></form>
+<div id="detail"></div><p id="error" role="alert"></p></dialog>
+<script src="config.js"></script><script src="app.js"></script></body></html>

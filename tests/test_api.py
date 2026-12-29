@@ -32,9 +32,12 @@ class Reports(unittest.TestCase):
         self.assertEqual(self.call('GET', 200, token='b'*64), [])
         self.call('PUT', 404, data, rid, 'b'*64)
         self.call('DELETE', 404, None, rid, 'b'*64)
-        data['status'] = 'Resolved'
+        data.update(status='Resolved', category='Lighting', priority='High')
         self.call('PUT', 200, data, rid)
-        self.assertEqual(self.call('GET', 200)[0]['status'], 'Resolved')
+        updated = self.call('GET', 200)[0]
+        for field, value in data.items():
+            self.assertEqual(updated[field], value)
+        self.call('PUT', 400, dict(data,priority='Invalid'), rid)
         self.call('DELETE', 200, rid=rid)
         self.assertEqual(self.call('GET', 200), [])
         self.call('PUT', 404, data, rid)

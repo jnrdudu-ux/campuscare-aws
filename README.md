@@ -20,3 +20,17 @@ Each browser generates a random 256-bit access key. Lambda hashes it to select t
 ## Design choices to evaluate
 
 Amplify integrates frontend deployment with GitHub while S3 with CloudFront gives more control over caching. API Gateway handles HTTP routing and throttling without operating an EC2 reverse proxy. Lambda suits intermittent submissions but a persistent EC2 process can avoid cold starts. DynamoDB supports owner-based queries without database administration. RDS would make cross-facility reporting easier. IAM scopes the function to one table without embedding AWS keys. Short-lived CloudWatch logs simplify troubleshooting compared with running a log server, at the cost of limited history. Compare these assumptions with measurements during deployment.
+
+## Preview and checks
+
+Open frontend/index.html in Chrome. The **Local preview** label means data is stored in this browser. GitHub Actions runs tests/test_api.py against Moto, checks the SAM template and JavaScript, and runs tests/browser.cjs using Chrome. These checks cannot establish AWS deployment.
+
+## Deployment plan
+
+1. Check account, region, course restrictions and potential charges. Set a budget alert. Both hosting and backend resources can incur charges.
+2. In Amplify Hosting connect this private repository using the GitHub app with access limited to this repository. Select main, use the repository root, no build command, and publish frontend with file pattern **/*. Confirm the preview works. Copy the exact HTTPS origin without a trailing slash.
+3. With a compatible AWS SAM CLI and authorised profile, run `sam deploy --guided --stack-name campuscare --parameter-overrides SiteOrigin=https://YOUR-AMPLIFY-HOST` in this directory. Review the proposed resources and IAM changes before accepting. Record the Endpoint output.
+4. Set API in frontend/config.js to that HTTPS endpoint without a trailing slash. Commit and push. Confirm the Amplify build succeeded, the label reads AWS and the network requests reach the expected API. No AWS credentials belong in the frontend.
+5. Complete docs/assessment.md. Remove demonstration reports afterwards. When no longer needed, delete the Amplify app and SAM stack, then check retained backups, packaging storage and billing.
+
+The API accepts self-generated keys. It restricts access by report owner but anyone can create a new partition. Restrict the demo period and use real authentication before wider release.

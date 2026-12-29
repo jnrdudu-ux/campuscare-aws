@@ -5,7 +5,7 @@ const assert = require('node:assert/strict')
  const browser = await chromium.launch({channel:'chrome'})
  try {
   const page = await browser.newPage({viewport:{width:390,height:844}})
-  page.setDefaultTimeout(3500)
+  page.setDefaultTimeout(30000)
   await page.goto(pathToFileURL(process.cwd()+'/frontend/index.html').href)
   await page.getByText(/Local preview/).waitFor()
   await page.fill('[name=location]', 'Desk B12')

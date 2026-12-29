@@ -40,3 +40,9 @@ The API accepts self-generated keys. It restricts access by report owner but any
 Run `python3 scripts/package.py` to embed the Lambda source in evidence/campuscare.yaml for CloudFormation. Use the exact Amplify branch HTTPS origin for SiteOrigin. After the stack completes, run `python3 scripts/package.py https://YOUR-ID.execute-api.eu-west-2.amazonaws.com` with the actual Endpoint output. Upload evidence/frontend.zip to the matching manual Amplify branch. This flow keeps the endpoint out of Git and needs a fresh upload after changes. GitHub Actions checks the code separately.
 
 The live API validates category and priority as well as description, location and status. Sample reports are limited to local previews. The public API uses self-issued browser keys, so use fictional data only. The owner should monitor traffic and credits while the demonstration remains available.
+
+## Live demonstration
+
+[CampusCare in London](https://main.dx68wpko3j3fm.amplifyapp.com) was published on 29 December 2026 using the direct deployment option above. This Amplify branch uses manual uploads. A push runs tests only. The repository's empty API setting enables the local preview. The uploaded ZIP includes the live endpoint.
+
+A Chrome test created a fictional library lamp report, reloaded the page, marked the report resolved and deleted it. Separate API tests verified the database state after each change, rejected missing authentication and blank locations, and prevented updates from a second browser key. Test records were removed.
